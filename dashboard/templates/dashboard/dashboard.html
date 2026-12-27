@@ -1,0 +1,305 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Campus Command Center</title>
+
+    <link rel="stylesheet" href="{% static 'dashboard/css/style.css' %}">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <h2>🎓 Smart Campus</h2>
+            <p>Management System</p>
+        </div>
+
+        <nav>
+            <p class="menu-title">MAIN MENU</p>
+
+            <a href="#" class="active">▦ Dashboard</a>
+            <a href="#">♙ Students</a>
+            <a href="#">♟ Teachers</a>
+            <a href="#">▤ Courses</a>
+            <a href="#">◷ Attendance</a>
+            <a href="#">▧ Departments</a>
+
+            <p class="menu-title">MANAGEMENT</p>
+
+            <a href="#">▣ Reports</a>
+            <a href="#">⚙ Settings</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>Smart Campus</p>
+            <small>Version 1.0</small>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div>
+                <h1>Dashboard Overview</h1>
+                <p>Welcome back, Admin! Here's your campus summary.</p>
+            </div>
+            <div class="topbar-right">
+        <form class="search-box" method="GET">
+    <input
+        type="search"
+        name="q"
+        placeholder="Search students, courses..."
+        value="{{ query }}"
+    >
+
+    <button type="submit">🔍</button>
+</form>
+
+{% if query %}
+<div class="search-results">
+
+    <div class="results-header">
+        <div>
+            <h3>Search Results</h3>
+            <p>Matching student records</p>
+        </div>
+
+        <span class="results-count">
+            {{ students|length }} Students
+        </span>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="student-table">
+
+            <thead>
+                <tr>
+                    <th>STUDENT</th>
+                    <th>EMAIL ADDRESS</th>
+                    <th>AGE</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>
+                        <div class="student-info">
+                            <div class="student-avatar">
+                                {{ student.name|slice:":1"|upper }}
+                            </div>
+                            <strong>{{ student.name }}</strong>
+                        </div>
+                    </td>
+
+                    <td>{{ student.email }}</td>
+
+                    <td>
+                        <span class="age-badge">
+                            {{ student.age }} Years
+                        </span>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="3" class="empty-result">
+                        No students found!
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+{% endif %}
+
+    <div class="profile">
+        ...
+    </div>
+
+</div>
+
+            <div class="topbar-right">
+                <button class="notification">🔔</button>
+                <div class="profile">
+                    <div class="profile-avatar">A</div>
+                    <div>
+                        <strong>Administrator</strong>
+                        <small>Campus Admin</small>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- Statistics -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">♙</div>
+                <p>Total Students</p>
+                <h2>{{ total_students }}</h2>
+                <small>Registered students</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">♟</div>
+                <p>Total Teachers</p>
+                <h2>85</h2>
+                <small>Academic staff</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">▤</div>
+                <p>Total Courses</p>
+                <h2>42</h2>
+                <small>Available courses</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">◷</div>
+                <p>Attendance</p>
+                <h2>94%</h2>
+                <small>Today's attendance</small>
+            </div>
+
+        </section>
+
+
+        <!-- Analytics Section -->
+        <section class="analytics-grid">
+
+            <div class="content-card">
+                <h2>Campus Overview</h2>
+                <p>Student enrollment and campus performance</p>
+
+                <div class="chart-placeholder">
+                    <span>📊</span>
+                    <p>Analytics Chart Coming Soon</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2>Course Progress</h2>
+                <p>Academic course summary</p>
+
+                <div class="course-item">
+                    <div class="course-info">
+                        <span>Computer Science</span>
+                        <strong>85%</strong>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-fill" style="width: 85%"></div>
+                    </div>
+                </div>
+
+                <div class="course-item">
+                    <div class="course-info">
+                        <span>Business Studies</span>
+                        <strong>70%</strong>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-fill" style="width: 70%"></div>
+                    </div>
+                </div>
+
+                <div class="course-item">
+                    <div class="course-info">
+                        <span>Electrical Engineering</span>
+                        <strong>60%</strong>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-fill" style="width: 60%"></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Recent Students -->
+        <section class="content-card students-section">
+
+            <div class="section-header">
+                <div>
+                    <h2>Recent Students</h2>
+                    <p>Latest student records</p>
+                </div>
+
+                <a href="/admin/students/student/" class="view-all">
+                    View All Students →
+                </a>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Student Name</th>
+                            <th>Email Address</th>
+                            <th>Age</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>#001</td>
+                            <td>Student Example</td>
+                            <td>student@example.com</td>
+                            <td>22</td>
+                            <td><span class="status">Active</span></td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+
+        <!-- Quick Actions -->
+        <section class="content-card quick-actions">
+
+            <h2>Quick Actions</h2>
+
+            <div class="action-buttons">
+                <a href="/admin/students/student/add/">＋ Add Student</a>
+                <a href="/admin/auth/user/add/">＋ Add User</a>
+                <a href="/admin/">⚙ Admin Panel</a>
+            </div>
+
+        </section>
+
+
+        <footer class="footer">
+            <p>© 2026 Smart Campus Command Center. All rights reserved.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
